@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: users-postgres
+    environment:
+      POSTGRES_DB: usersdb
+      POSTGRES_USER: users
+      POSTGRES_PASSWORD: users
+    ports:
+      - "5434:5432"
+    volumes:
+      - users_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U users -d usersdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  users_pgdata:
